@@ -16,6 +16,7 @@ export default defineConfig({
     AutoImport({
       eslintrc: {
         enabled: true,
+        filepath: './.eslintrc-auto-import.js',
       },
       imports: ['vue', 'vue-router'],
       resolvers: [TDesignResolver({ library: 'vue-next' })],
