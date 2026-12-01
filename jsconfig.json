@@ -4,5 +4,6 @@
       "@/*": ["./src/*"]
     }
   },
-  "exclude": ["node_modules", "dist"]
+  "exclude": ["dist"],
+  "include": ["src/**/*", "node_modules/tdesign-vue-next/global.d.ts"]
 }
