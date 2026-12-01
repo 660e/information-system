@@ -14,6 +14,10 @@ export default defineConfig({
   plugins: [
     // https://github.com/unplugin/unplugin-auto-import
     AutoImport({
+      eslintrc: {
+        enabled: true,
+      },
+      imports: ['vue', 'vue-router'],
       resolvers: [TDesignResolver({ library: 'vue-next' })],
     }),
 
