@@ -1,15 +1,34 @@
 <script setup>
 const formData = reactive({
-  username: '',
+  username: 'admin',
+  password: 'Mj#64466446',
 });
+
+function onSubmit() {
+  console.log(formData);
+}
 </script>
 
 <template>
   <div class="flex h-screen items-center justify-center">
-    <t-card body-class-name="p-4!" shadow>
-      <t-form class="w-80" label-width="0">
+    <t-card body-class-name="p-6!" shadow>
+      <t-form class="w-80" label-width="0" :data="formData" @submit="onSubmit">
+        <t-form-item name="username">
+          <t-input v-model="formData.username" placeholder="用户名" size="large">
+            <template #prefix-icon>
+              <t-icon name="desktop" />
+            </template>
+          </t-input>
+        </t-form-item>
+        <t-form-item name="password">
+          <t-input v-model="formData.password" placeholder="密码" size="large" type="password">
+            <template #prefix-icon>
+              <t-icon name="lock-on" />
+            </template>
+          </t-input>
+        </t-form-item>
         <t-form-item>
-          <t-input v-model="formData.username" placeholder="用户名" />
+          <t-button size="large" type="submit" block>登录</t-button>
         </t-form-item>
       </t-form>
     </t-card>
