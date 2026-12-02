@@ -12,31 +12,26 @@ function standardizeRoutes(routes = []) {
       return route.href;
     })
     .map((route) => {
+      const item = {
+        path: route.href,
+        meta: {
+          title: route.name,
+          icon: '',
+          hidden: route.isShow === '0',
+        },
+      };
+
       if (route.children?.length) {
-        return {
-          path: route.href,
-          redirect: '',
-          meta: {
-            title: route.name,
-            icon: '',
-            hidden: route.isShow === '0',
-          },
-          children: [],
-        };
+        item.redirect = '/';
+        item.children = [];
       } else {
-        return {
-          path: route.href,
-          name: '',
-          component: '',
-          meta: {
-            title: route.name,
-            icon: '',
-            hidden: route.isShow === '0',
-            frameSrc: '',
-            frameBlank: false,
-          },
-        };
+        item.name = '';
+        item.component = '';
+        item.meta.frameSrc = '';
+        item.meta.frameBlank = false;
       }
+
+      return item;
     });
 }
 
