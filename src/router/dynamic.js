@@ -9,7 +9,7 @@ function standardizeRoutes(routes = []) {
     .filter(({ href }) => {
       return is.string(href) && href !== '/' && href.startsWith('/');
     })
-    .map(({ href, isShow, menuType, name }) => {
+    .map(({ children, href, isShow, menuType, name }) => {
       const route = {
         path: href,
         meta: {
@@ -22,8 +22,7 @@ function standardizeRoutes(routes = []) {
       switch (menuType) {
         case '0': {
           route.redirect = '/';
-          // route.children = standardizeRoutes(route.children);
-          route.children = [];
+          route.children = children ? standardizeRoutes(children) : [];
           route.meta.expanded = false;
           break;
         }
