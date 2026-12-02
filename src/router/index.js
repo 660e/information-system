@@ -1,7 +1,8 @@
 import { createRouter, createWebHistory } from 'vue-router';
 
 import { APP } from '@/config';
-import { getLocalItem } from '@/utils';
+import { useAppStore } from '@/stores';
+import { getLocalItem, is } from '@/utils';
 
 import { initializeRouter } from './dynamic';
 import staticRoutes from './static';
@@ -15,12 +16,15 @@ const router = createRouter({
 router.beforeEach(async (to) => {
   document.title = APP.NAME + (to.meta.title ? ` - ${to.meta.title}` : '');
 
+  const appStore = useAppStore();
   const token = getLocalItem('token');
 
   if (to.name !== 'Login' && !token) {
     return { name: 'Login' };
+  } else if (is.null(appStore.routes) && token) {
+    await initializeRouter();
+    return to;
   }
-  await initializeRouter();
 });
 
 export default router;

@@ -1,3 +1,15 @@
+import { getMenuTree } from '@/api/system/menu';
+import { useAppStore } from '@/stores';
+
 export async function initializeRouter() {
-  console.log('Initializing dynamic router');
+  const appStore = useAppStore();
+
+  try {
+    const { content } = await getMenuTree();
+    console.log(content);
+
+    appStore.setRoutes([1, 2, 3]);
+  } catch {
+    appStore.reset();
+  }
 }
