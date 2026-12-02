@@ -1,11 +1,18 @@
 <script setup>
 import { getPubKey, login } from '@/api/auth';
+import { useAppStore } from '@/stores';
 import { setPublicKey, encrypt, setLocalItem } from '@/utils';
+
+const appStore = useAppStore();
 
 const submitting = ref(false);
 const formData = reactive({
   username: 'admin',
   password: 'Mj#64466446',
+});
+
+onMounted(() => {
+  appStore.reset();
 });
 
 async function onSubmit() {
