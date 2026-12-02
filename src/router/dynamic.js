@@ -6,6 +6,27 @@ const views = import.meta.glob('@/views/**/index.vue', { eager: true });
 function standardizeRoutes(routes = []) {
   console.log(views);
   console.log(routes);
+
+  return routes
+    .filter((route) => {
+      return route;
+    })
+    .map((route) => {
+      return {
+        path: '',
+        name: '',
+        component: '',
+        // redirect: '',
+        meta: {
+          title: route.name,
+          icon: '',
+          hidden: false,
+          frameSrc: '',
+          frameBlank: false,
+        },
+        children: [],
+      };
+    });
 }
 
 // function standardizeRoutes(routes = [], parentName = '') {
@@ -59,7 +80,7 @@ export async function initializeRouter() {
 
   try {
     const { content } = await getMenuTree();
-    standardizeRoutes(content);
+    console.log(standardizeRoutes(content));
     // appStore.setRoutes(standardizeRoutes(content));
     // appStore.routes.forEach((route) => router.addRoute('LayoutAdmin', route));
 
