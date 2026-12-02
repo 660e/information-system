@@ -1,5 +1,5 @@
 <script setup>
-import { getPubKey, login } from '@/api/auth';
+import { getPubKey, login } from '@/api';
 import { useAppStore } from '@/stores';
 import { setPublicKey, encrypt, setLocalItem } from '@/utils';
 
