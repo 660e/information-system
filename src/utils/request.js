@@ -1,4 +1,7 @@
 import axios from 'axios';
+import { NotifyPlugin } from 'tdesign-vue-next';
+
+import { is } from '@/utils';
 
 class Request {
   #instance;
@@ -22,8 +25,15 @@ class Request {
         const { responseInterceptors } = response.config;
         if (responseInterceptors) {
           return responseInterceptors(response);
+        } else if (is.boolean(response.data?.success)) {
+          if (response.data.success) {
+            return response.data;
+          } else {
+            NotifyPlugin.error({ title: response.data.code || 0, content: response.data.message || '-' });
+          }
+        } else {
+          return response;
         }
-        return response.data;
       },
       (error) => {
         switch (error.response.status) {

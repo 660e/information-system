@@ -1,5 +1,6 @@
 <script setup>
 import { getPubKey } from '@/api/auth';
+import { setPublicKey, encrypt } from '@/utils';
 
 const formData = reactive({
   username: 'admin',
@@ -7,10 +8,9 @@ const formData = reactive({
 });
 
 async function onSubmit() {
-  console.log(formData);
-
-  const response = await getPubKey();
-  console.log(response);
+  const { content } = await getPubKey();
+  setPublicKey(content);
+  console.log(encrypt(formData.password));
 }
 </script>
 
