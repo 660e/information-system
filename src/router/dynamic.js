@@ -6,34 +6,37 @@ const views = import.meta.glob('@/views/**/index.vue', { eager: true });
 
 function standardizeRoutes(routes = []) {
   console.log(views);
-  console.log(routes);
 
   return routes
-    .filter((route) => {
-      return is.string(route.href) && route.href !== '/' && route.href.startsWith('/');
+    .filter(({ href }) => {
+      return is.string(href) && href !== '/' && href.startsWith('/');
     })
-    .map((route) => {
-      const item = {
-        path: route.href,
+    .map(({ href, isShow, menuType, name }) => {
+      const route = {
+        path: href,
         meta: {
-          title: route.name,
+          title: name,
           icon: '',
-          hidden: route.isShow === '0',
+          hidden: isShow === '0',
         },
       };
 
-      if (route.children?.length) {
-        item.redirect = '/';
-        item.children = [];
-        item.meta.expanded = false;
-      } else {
-        item.name = '';
-        item.component = '';
-        item.meta.frameSrc = '';
-        item.meta.frameBlank = false;
+      switch (menuType) {
+        case '0':
+          route.redirect = '/';
+          // route.children = standardizeRoutes(route.children);
+          route.children = [];
+          route.meta.expanded = false;
+          break;
+        case '1':
+          route.name = '';
+          route.component = '';
+          route.meta.frameSrc = '';
+          route.meta.frameBlank = false;
+          break;
       }
 
-      return item;
+      return route;
     });
 }
 
@@ -74,6 +77,7 @@ export async function initializeRouter() {
 
   try {
     const { content } = await getMenuTree();
+    console.log(content);
     console.log(standardizeRoutes(content));
     // appStore.setRoutes(standardizeRoutes(content));
     // appStore.routes.forEach((route) => router.addRoute('LayoutAdmin', route));
