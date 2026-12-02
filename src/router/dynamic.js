@@ -1,5 +1,6 @@
 import { getMenuTree } from '@/api/system/menu';
 import { useAppStore } from '@/stores';
+import { is } from '@/utils';
 
 const views = import.meta.glob('@/views/**/index.vue', { eager: true });
 
@@ -9,7 +10,7 @@ function standardizeRoutes(routes = []) {
 
   return routes
     .filter((route) => {
-      return route.href;
+      return is.string(route.href) && route.href !== '/' && route.href.startsWith('/');
     })
     .map((route) => {
       const item = {
