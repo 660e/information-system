@@ -9,7 +9,7 @@ class Request {
         if (requestInterceptors) {
           return requestInterceptors(config);
         }
-        config.headers.Authorization = `Bearer ${localStorage.getItem('token')}`;
+        // config.headers.Authorization = `Bearer ${localStorage.getItem('token')}`;
         return config;
       },
       (error) => {
@@ -61,5 +61,6 @@ class Request {
 }
 
 export const request = new Request({
+  baseURL: import.meta.env.VITE_BASE_URL,
   timeout: 10000,
 });

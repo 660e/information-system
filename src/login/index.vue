@@ -1,11 +1,16 @@
 <script setup>
+import { getPubKey } from '@/api/auth';
+
 const formData = reactive({
   username: 'admin',
   password: 'Mj#64466446',
 });
 
-function onSubmit() {
+async function onSubmit() {
   console.log(formData);
+
+  const response = await getPubKey();
+  console.log(response);
 }
 </script>
 

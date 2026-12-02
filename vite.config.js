@@ -41,5 +41,11 @@ export default defineConfig({
   },
   server: {
     port: 10086,
+    proxy: {
+      '/noncoal/admin/nationalMjjApi': {
+        target: 'http://172.19.12.110',
+        changeOrigin: true,
+      },
+    },
   },
 });
