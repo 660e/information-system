@@ -1,23 +1,31 @@
 <script setup>
-import { getPubKey } from '@/api/auth';
+import { getPubKey, login } from '@/api/auth';
 import { setPublicKey, encrypt } from '@/utils';
 
+const submitting = ref(false);
 const formData = reactive({
   username: 'admin',
   password: 'Mj#64466446',
 });
 
 async function onSubmit() {
-  const { content } = await getPubKey();
-  setPublicKey(content);
-  console.log(encrypt(formData.password));
+  submitting.value = true;
+  try {
+    const { content } = await getPubKey();
+    setPublicKey(content);
+
+    const { token } = await login({ ...formData, password: encrypt(formData.password) });
+    console.log(token);
+  } finally {
+    submitting.value = false;
+  }
 }
 </script>
 
 <template>
   <div class="flex h-screen items-center justify-center">
     <t-card body-class-name="p-6!" shadow>
-      <t-form class="w-80" label-width="0" :data="formData" @submit="onSubmit">
+      <t-form class="w-80" label-width="0" :data="formData" :disabled="submitting" @submit="onSubmit">
         <t-form-item name="username">
           <t-input v-model="formData.username" placeholder="用户名" size="large">
             <template #prefix-icon>
@@ -33,7 +41,7 @@ async function onSubmit() {
           </t-input>
         </t-form-item>
         <t-form-item>
-          <t-button size="large" type="submit" block>登录</t-button>
+          <t-button size="large" type="submit" :loading="submitting" block>登录</t-button>
         </t-form-item>
       </t-form>
     </t-card>
