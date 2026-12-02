@@ -12,38 +12,35 @@ function standardizeRoutes(routes = []) {
       return route;
     })
     .map((route) => {
-      return {
-        path: '',
-        name: '',
-        component: '',
-        // redirect: '',
-        meta: {
-          title: route.name,
-          icon: '',
-          hidden: false,
-          frameSrc: '',
-          frameBlank: false,
-        },
-        children: [],
-      };
+      if (route.children?.length) {
+        return {
+          path: '',
+          redirect: '',
+          meta: {
+            title: route.name,
+            icon: '',
+            hidden: route.isShow === '0',
+          },
+          children: [],
+        };
+      } else {
+        return {
+          path: '',
+          name: '',
+          component: '',
+          meta: {
+            title: route.name,
+            icon: '',
+            hidden: route.isShow === '0',
+            frameSrc: '',
+            frameBlank: false,
+          },
+        };
+      }
     });
 }
 
 // function standardizeRoutes(routes = [], parentName = '') {
-//   return routes.map((route) => {
-//     if (route.meta?.link) {
-//       return {
-//         path: '/404',
-//         name: '404',
-//         component: () => import('@/views/404.vue'),
-//         meta: {
-//           title: route.meta.title,
-//           icon: route.meta.icon,
-//           hidden: route.hidden,
-//           frameSrc: route.meta.link,
-//           frameBlank: true,
-//         },
-//       };
 //     } else if (route.meta && route.children?.length) {
 //       return {
 //         path: route.path,
@@ -86,6 +83,7 @@ export async function initializeRouter() {
 
     appStore.setRoutes([1, 2, 3]);
   } catch {
+    console.error('Failed to initialize router');
     appStore.reset();
   }
 }
