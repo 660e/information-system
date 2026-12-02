@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { NotifyPlugin } from 'tdesign-vue-next';
 
-import { is } from '@/utils';
+import { getLocalItem, is } from '@/utils';
 
 class Request {
   #instance;
@@ -12,7 +12,7 @@ class Request {
         if (requestInterceptors) {
           return requestInterceptors(config);
         }
-        // config.headers.Authorization = `Bearer ${localStorage.getItem('token')}`;
+        config.headers.Authorization = getLocalItem('token');
         return config;
       },
       (error) => {

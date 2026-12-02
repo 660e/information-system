@@ -11,6 +11,7 @@ export const useAppStore = defineStore('app', () => {
       }
     });
     removeLocalItem('token');
+    console.info('App has been reset...');
   }
 
   return { reset };
