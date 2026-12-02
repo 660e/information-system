@@ -9,12 +9,12 @@ function standardizeRoutes(routes = []) {
 
   return routes
     .filter((route) => {
-      return route;
+      return route.href;
     })
     .map((route) => {
       if (route.children?.length) {
         return {
-          path: '',
+          path: route.href,
           redirect: '',
           meta: {
             title: route.name,
@@ -25,7 +25,7 @@ function standardizeRoutes(routes = []) {
         };
       } else {
         return {
-          path: '',
+          path: route.href,
           name: '',
           component: '',
           meta: {
