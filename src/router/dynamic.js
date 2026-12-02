@@ -25,6 +25,7 @@ function standardizeRoutes(routes = []) {
       if (route.children?.length) {
         item.redirect = '/';
         item.children = [];
+        item.meta.expanded = false;
       } else {
         item.name = '';
         item.component = '';
