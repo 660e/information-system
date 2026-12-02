@@ -1,6 +1,6 @@
 <script setup>
 import { getPubKey, login } from '@/api/auth';
-import { setPublicKey, encrypt } from '@/utils';
+import { setPublicKey, encrypt, setLocalItem } from '@/utils';
 
 const submitting = ref(false);
 const formData = reactive({
@@ -14,8 +14,8 @@ async function onSubmit() {
     const { content } = await getPubKey();
     setPublicKey(content);
 
-    const { token } = await login({ ...formData, password: encrypt(formData.password) });
-    console.log(token);
+    const { data } = await login({ ...formData, password: encrypt(formData.password) });
+    setLocalItem('token', data.token);
   } finally {
     submitting.value = false;
   }
