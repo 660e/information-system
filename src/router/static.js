@@ -28,4 +28,8 @@ export default [
       title: '登录',
     },
   },
+  {
+    path: '/:pathMatch(.*)*',
+    component: () => import('@/views/404.vue'),
+  },
 ];

@@ -2,6 +2,8 @@ import { getMenuTree } from '@/api/system/menu';
 import { useAppStore } from '@/stores';
 import { is } from '@/utils';
 
+import router from '.';
+
 const views = import.meta.glob('@/views/**/index.vue', { eager: true });
 
 function standardizeRoutes(routes = []) {
@@ -31,8 +33,7 @@ function standardizeRoutes(routes = []) {
           const view = views[`/src/views${href}/index.vue`];
 
           route.name = '';
-          route.component = view ? view.default : () => import('@/views/404.vue');
-          // component: view ? markRaw(view.default) : () => import('@/views/404.vue'),
+          route.component = view ? markRaw(view.default) : () => import('@/views/404.vue');
           route.meta.frameSrc = '';
           route.meta.frameBlank = false;
           break;
@@ -48,12 +49,8 @@ export async function initializeRouter() {
 
   try {
     const { content } = await getMenuTree();
-    console.log(content);
-    console.log(standardizeRoutes(content));
-    // appStore.setRoutes(standardizeRoutes(content));
-    // appStore.routes.forEach((route) => router.addRoute('LayoutAdmin', route));
-
-    appStore.setRoutes([1, 2, 3]);
+    appStore.setRoutes(standardizeRoutes(content));
+    appStore.routes.forEach((route) => router.addRoute('AdminLayout', route));
   } catch {
     console.error('Failed to initialize router');
     appStore.reset();
