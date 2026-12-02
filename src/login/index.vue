@@ -4,6 +4,7 @@ import { useAppStore } from '@/stores';
 import { setPublicKey, encrypt, setLocalItem } from '@/utils';
 
 const appStore = useAppStore();
+const router = useRouter();
 
 const submitting = ref(false);
 const formData = reactive({
@@ -23,6 +24,8 @@ async function onSubmit() {
 
     const { data } = await login({ ...formData, password: encrypt(formData.password) });
     setLocalItem('token', data.token);
+
+    router.push('/');
   } finally {
     submitting.value = false;
   }
