@@ -1,5 +1,8 @@
 <script setup>
+import Version from '@/layouts/components/Version.vue';
+
 import Aside from './components/Aside.vue';
+import Breadcrumb from './components/Breadcrumb.vue';
 import Header from './components/Header.vue';
 import Nav from './components/Nav.vue';
 </script>
@@ -10,7 +13,13 @@ import Nav from './components/Nav.vue';
     <Nav />
     <div class="flex flex-1">
       <Aside />
-      <RouterView />
+      <div class="flex flex-1 flex-col">
+        <div class="border-component-stroke flex h-10 items-center justify-between border-b px-3">
+          <Breadcrumb />
+          <Version />
+        </div>
+        <RouterView />
+      </div>
     </div>
   </div>
 </template>
