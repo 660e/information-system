@@ -1,4 +1,6 @@
 <script setup>
+import { OverlayScrollbarsComponent } from 'overlayscrollbars-vue';
+
 import Version from '@/layouts/components/Version.vue';
 
 import Aside from './components/Aside.vue';
@@ -18,9 +20,9 @@ import Nav from './components/Nav.vue';
           <Breadcrumb />
           <Version />
         </div>
-        <div class="flex-1 overflow-auto">
+        <OverlayScrollbarsComponent class="flex-1" :options="{ scrollbars: { autoHide: 'leave' } }" defer>
           <RouterView />
-        </div>
+        </OverlayScrollbarsComponent>
       </div>
     </div>
   </div>
