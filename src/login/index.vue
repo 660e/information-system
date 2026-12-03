@@ -1,5 +1,6 @@
 <script setup>
 import { getPubKey, login } from '@/api';
+import Version from '@/layouts/components/Version.vue';
 import { useAppStore } from '@/stores';
 import { setPublicKey, encrypt, setLocalItem } from '@/utils';
 
@@ -33,7 +34,7 @@ async function onSubmit() {
 </script>
 
 <template>
-  <div class="flex h-screen items-center justify-center">
+  <div class="relative flex h-screen items-center justify-center">
     <t-card body-class-name="p-6!" shadow>
       <t-form class="w-80" label-width="0" :data="formData" :disabled="submitting" @submit="onSubmit">
         <t-form-item name="username">
@@ -55,5 +56,7 @@ async function onSubmit() {
         </t-form-item>
       </t-form>
     </t-card>
+
+    <Version class="absolute right-4 bottom-4" />
   </div>
 </template>
