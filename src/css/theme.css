@@ -2,4 +2,7 @@
 
 @theme {
   --color-brand-disabled: var(--td-brand-color-disabled);
+
+  --color-component-stroke: var(--td-component-stroke);
+  --color-component-border: var(--td-component-border);
 }
