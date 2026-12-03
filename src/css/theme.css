@@ -1,0 +1,5 @@
+/* https://github.com/Tencent/tdesign-common/blob/develop/style/web/theme/_index.less */
+
+@theme {
+  --color-brand-disabled: var(--td-brand-color-disabled);
+}
