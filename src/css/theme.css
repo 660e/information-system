@@ -1,6 +1,8 @@
 /* https://github.com/Tencent/tdesign-common/blob/develop/style/web/theme/_index.less */
 
 @theme {
+  --color-font-gray-3: var(--td-font-gray-3);
+
   --color-brand-disabled: var(--td-brand-color-disabled);
 
   --color-component-stroke: var(--td-component-stroke);
