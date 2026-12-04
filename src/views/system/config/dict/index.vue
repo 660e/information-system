@@ -12,10 +12,7 @@ const tableColumns = [
 </script>
 
 <template>
-  <q-table class="h-full" :columns="tableColumns" :request="getDictList">
-    <template #prepend>prepend</template>
-    <template #append>append</template>
-  </q-table>
+  <q-table :columns="tableColumns" :request="getDictList" />
   <!-- <div class="flex h-full flex-col gap-3 p-3">
     <div class="flex-1 overflow-auto">
       <t-table class="h-full"        />

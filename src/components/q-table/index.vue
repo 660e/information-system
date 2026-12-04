@@ -12,7 +12,7 @@ const { request } = defineProps({
 
 const isLoading = ref(false);
 const tableData = ref([]);
-const pagination = reactive({ current: 1, pageSize: 20, total: 0 });
+const pagination = reactive({ current: 1, pageSize: 30, total: 0 });
 
 onMounted(() => {
   fetchTableData();
@@ -33,11 +33,13 @@ async function fetchTableData() {
 </script>
 
 <template>
-  <div class="q-table flex" :class="attrs.class" :style="attrs.style">
+  <div class="q-table flex h-full" :class="attrs.class" :style="attrs.style">
     <slot name="prepend"></slot>
 
-    <div class="flex-1 p-3">
-      <t-table class="h-full" height="100%" row-key="id" size="small" :data="tableData" :loading="isLoading" bordered hover v-bind="omittedAttrs" />
+    <div class="flex flex-1 flex-col p-3">
+      <div class="flex-1 overflow-auto">
+        <t-table class="h-full" height="100%" row-key="id" size="small" :data="tableData" :loading="isLoading" bordered hover v-bind="omittedAttrs" />
+      </div>
     </div>
 
     <slot name="append"></slot>
