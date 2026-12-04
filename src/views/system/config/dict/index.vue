@@ -13,16 +13,4 @@ const tableColumns = [
 
 <template>
   <q-table :columns="tableColumns" :request="getDictList" />
-  <!-- <div class="flex h-full flex-col gap-3 p-3">
-    <div class="flex-1 overflow-auto">
-      <t-table class="h-full"        />
-    </div>
-    <t-pagination
-      v-model:current="pagination.current"
-      v-model:page-size="pagination.pageSize"
-      :total="pagination.total"
-      @change="fetchTableData"
-      show-jumper
-    />
-  </div> -->
 </template>

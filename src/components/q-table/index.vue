@@ -36,10 +36,17 @@ async function fetchTableData() {
   <div class="q-table flex h-full" :class="attrs.class" :style="attrs.style">
     <slot name="prepend"></slot>
 
-    <div class="flex flex-1 flex-col p-3">
+    <div class="flex flex-1 flex-col gap-3 p-3">
       <div class="flex-1 overflow-auto">
         <t-table class="h-full" height="100%" row-key="id" size="small" :data="tableData" :loading="isLoading" bordered hover v-bind="omittedAttrs" />
       </div>
+      <t-pagination
+        v-model:current="pagination.current"
+        v-model:page-size="pagination.pageSize"
+        :total="pagination.total"
+        @change="fetchTableData"
+        show-jumper
+      />
     </div>
 
     <slot name="append"></slot>
