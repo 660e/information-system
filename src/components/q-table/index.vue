@@ -23,7 +23,7 @@ const { autoFetch, paginationProps, request } = defineProps({
 
 const isLoading = ref(false);
 const tableData = ref([]);
-const pagination = reactive({ current: 1, pageSize: 30, total: 0 });
+const pagination = reactive({ current: 1, pageSize: 20, total: 0 });
 
 onMounted(() => {
   if (autoFetch) {
