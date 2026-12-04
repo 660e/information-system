@@ -28,10 +28,13 @@ async function fetchTableData() {
 </script>
 
 <template>
-  <q-table class="bg-red-50" test="1" :style="{ color: 'red' }" />
+  <q-table class="h-full bg-red-50" :columns="tableColumns">
+    <template #prepend>prepend</template>
+    <template #append>append</template>
+  </q-table>
   <!-- <div class="flex h-full flex-col gap-3 p-3">
     <div class="flex-1 overflow-auto">
-      <t-table class="h-full" height="100%" row-key="id" size="small" :columns="tableColumns" :data="tableData" :loading="isLoading" bordered hover />
+      <t-table class="h-full"     :data="tableData" :loading="isLoading"  />
     </div>
     <t-pagination
       v-model:current="pagination.current"
