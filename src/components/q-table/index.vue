@@ -4,6 +4,8 @@ import { reactiveOmit } from '@vueuse/core';
 import loadingSvg from '@/assets/loading.svg?raw';
 import { is } from '@/utils';
 
+import TopContent from './TopContent.vue';
+
 defineOptions({ name: 'QTable', inheritAttrs: false });
 
 const attrs = useAttrs();
@@ -56,7 +58,7 @@ async function fetchTableData() {
     <slot name="prepend"></slot>
 
     <div class="flex flex-1 flex-col gap-3 p-3">
-      <div>topContent</div>
+      <TopContent />
 
       <div class="flex-1 overflow-auto">
         <t-table
