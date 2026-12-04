@@ -87,3 +87,9 @@ async function fetchTableData() {
     <slot name="append"></slot>
   </div>
 </template>
+
+<style scoped>
+.t-table :deep(.t-table__header) > tr > th {
+  background-color: var(--td-gray-color-1);
+}
+</style>
