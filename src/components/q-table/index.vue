@@ -8,7 +8,7 @@ const omittedAttrs = reactiveOmit(attrs, ['class', 'style']);
 </script>
 
 <template>
-  <div class="q-table">
+  <div class="q-table" :class="attrs.class" :style="attrs.style">
     <pre>{{ attrs }}</pre>
     <pre>{{ omittedAttrs }}</pre>
   </div>
