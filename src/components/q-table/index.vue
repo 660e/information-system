@@ -2,6 +2,7 @@
 import { reactiveOmit } from '@vueuse/core';
 
 import loadingSvg from '@/assets/loading.svg?raw';
+import { is } from '@/utils';
 
 defineOptions({ name: 'QTable', inheritAttrs: false });
 
@@ -9,8 +10,14 @@ const attrs = useAttrs();
 const omittedAttrs = reactiveOmit(attrs, ['class', 'style']);
 const loadingProps = { indicator: () => <div innerHTML={loadingSvg}></div> };
 
-const { autoFetch, request } = defineProps({
+const { autoFetch, paginationProps, request } = defineProps({
   autoFetch: { type: Boolean, default: true },
+  paginationProps: {
+    type: [Boolean, Object],
+    default: () => {
+      return { currentKey: 'page', pageSizeKey: 'size', totalKey: 'totalElements' };
+    },
+  },
   request: { type: Function, default: () => {} },
 });
 
@@ -26,11 +33,17 @@ onMounted(() => {
 
 async function fetchTableData() {
   if (request) {
+    const params = {};
+    if (is.object(paginationProps)) {
+      params[paginationProps.currentKey] = pagination.current;
+      params[paginationProps.pageSizeKey] = pagination.pageSize;
+    }
+
     isLoading.value = true;
     try {
-      const { content, totalElements } = await request({ page: pagination.current, size: pagination.pageSize });
+      const { content, [paginationProps.totalKey]: total } = await request(params);
       tableData.value = content;
-      pagination.total = totalElements;
+      pagination.total = total;
     } finally {
       isLoading.value = false;
     }
@@ -67,6 +80,7 @@ async function fetchTableData() {
         :total="pagination.total"
         @change="fetchTableData"
         show-jumper
+        v-bind="paginationProps"
       />
     </div>
 
