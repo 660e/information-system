@@ -9,20 +9,27 @@ const columns = [
   { title: '描述', colKey: 'description', minWidth: 200, ellipsis: true },
   { title: '更新时间', colKey: 'updateDate', width: 200 },
 ];
+
+const isLoading = ref(false);
 const data = ref([]);
 
 onMounted(() => fetchDictList());
 
 async function fetchDictList() {
-  const { content, totalElements } = await getDictList({ page: 1, size: 50 });
-  data.value = content;
+  isLoading.value = true;
+  try {
+    const { content, totalElements } = await getDictList({ page: 1, size: 20 });
+    data.value = content;
 
-  console.log(totalElements);
+    console.log(totalElements);
+  } finally {
+    isLoading.value = false;
+  }
 }
 </script>
 
 <template>
   <div class="h-full p-3">
-    <t-table class="h-full" height="100%" row-key="id" size="small" :columns="columns" :data="data" bordered />
+    <t-table class="h-full" height="100%" row-key="id" size="small" :columns="columns" :data="data" :loading="isLoading" bordered hover />
   </div>
 </template>
