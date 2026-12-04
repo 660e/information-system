@@ -15,7 +15,7 @@ import Nav from './components/Nav.vue';
     <Nav />
     <div class="flex flex-1 overflow-auto">
       <Aside />
-      <div class="flex flex-1 flex-col">
+      <div class="flex flex-1 flex-col overflow-auto">
         <div class="border-component-stroke flex h-10 shrink-0 items-center justify-between border-b px-3">
           <Breadcrumb />
           <Version />
