@@ -28,7 +28,7 @@ async function fetchTableData() {
 </script>
 
 <template>
-  <q-table />
+  <q-table class="bg-red-50" test="1" :style="{ color: 'red' }" />
   <!-- <div class="flex h-full flex-col gap-3 p-3">
     <div class="flex-1 overflow-auto">
       <t-table class="h-full" height="100%" row-key="id" size="small" :columns="tableColumns" :data="tableData" :loading="isLoading" bordered hover />

@@ -1,7 +1,15 @@
 <script setup>
+import { reactiveOmit } from '@vueuse/core';
+
 defineOptions({ name: 'QTable', inheritAttrs: false });
+
+const attrs = useAttrs();
+const omittedAttrs = reactiveOmit(attrs, ['class', 'style']);
 </script>
 
 <template>
-  <div class="q-table">q-table</div>
+  <div class="q-table">
+    <pre>{{ attrs }}</pre>
+    <pre>{{ omittedAttrs }}</pre>
+  </div>
 </template>
