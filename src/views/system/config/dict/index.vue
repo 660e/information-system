@@ -28,7 +28,8 @@ async function fetchTableData() {
 </script>
 
 <template>
-  <div class="flex h-full flex-col gap-3 p-3">
+  <q-table />
+  <!-- <div class="flex h-full flex-col gap-3 p-3">
     <div class="flex-1 overflow-auto">
       <t-table class="h-full" height="100%" row-key="id" size="small" :columns="tableColumns" :data="tableData" :loading="isLoading" bordered hover />
     </div>
@@ -39,5 +40,5 @@ async function fetchTableData() {
       @change="fetchTableData"
       show-jumper
     />
-  </div>
+  </div> -->
 </template>

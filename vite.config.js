@@ -24,6 +24,7 @@ export default defineConfig({
 
     // https://github.com/unplugin/unplugin-vue-components
     Components({
+      globs: ['src/components/*.vue', 'src/components/**/index.vue'],
       resolvers: [TDesignResolver({ library: 'vue-next' })],
     }),
 
