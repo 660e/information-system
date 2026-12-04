@@ -41,7 +41,11 @@ async function fetchTableData() {
 
     <div class="flex flex-1 flex-col gap-3 p-3">
       <div class="flex-1 overflow-auto">
-        <t-table class="h-full" height="100%" row-key="id" size="small" :data="tableData" :loading="isLoading" bordered hover v-bind="omittedAttrs" />
+        <t-table class="h-full" height="100%" row-key="id" size="small" :data="tableData" :loading="isLoading" bordered hover v-bind="omittedAttrs">
+          <template #cellEmptyContent>
+            <span>-</span>
+          </template>
+        </t-table>
       </div>
       <t-pagination
         v-model:current="pagination.current"
