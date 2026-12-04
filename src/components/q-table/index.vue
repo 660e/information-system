@@ -6,7 +6,8 @@ defineOptions({ name: 'QTable', inheritAttrs: false });
 const attrs = useAttrs();
 const omittedAttrs = reactiveOmit(attrs, ['class', 'style']);
 
-const { request } = defineProps({
+const { autoFetch, request } = defineProps({
+  autoFetch: { type: Boolean, default: true },
   request: { type: Function, default: () => {} },
 });
 
@@ -15,7 +16,9 @@ const tableData = ref([]);
 const pagination = reactive({ current: 1, pageSize: 30, total: 0 });
 
 onMounted(() => {
-  fetchTableData();
+  if (autoFetch) {
+    fetchTableData();
+  }
 });
 
 async function fetchTableData() {
