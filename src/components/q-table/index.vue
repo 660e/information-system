@@ -56,6 +56,8 @@ async function fetchTableData() {
     <slot name="prepend"></slot>
 
     <div class="flex flex-1 flex-col gap-3 p-3">
+      <div>topContent</div>
+
       <div class="flex-1 overflow-auto">
         <t-table
           class="h-full"
@@ -74,14 +76,17 @@ async function fetchTableData() {
           </template>
         </t-table>
       </div>
-      <t-pagination
-        v-model:current="pagination.current"
-        v-model:page-size="pagination.pageSize"
-        :total="pagination.total"
-        @change="fetchTableData"
-        show-jumper
-        v-bind="paginationProps"
-      />
+
+      <div class="border-component-stroke border-l-4 pl-3">
+        <t-pagination
+          v-model:current="pagination.current"
+          v-model:page-size="pagination.pageSize"
+          :total="pagination.total"
+          @change="fetchTableData"
+          show-jumper
+          v-bind="paginationProps"
+        />
+      </div>
     </div>
 
     <slot name="append"></slot>
