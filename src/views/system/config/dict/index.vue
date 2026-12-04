@@ -12,16 +12,16 @@ const columns = [
 
 const isLoading = ref(false);
 const data = ref([]);
+const pagination = reactive({ current: 1, pageSize: 20, total: 0 });
 
 onMounted(() => fetchDictList());
 
 async function fetchDictList() {
   isLoading.value = true;
   try {
-    const { content, totalElements } = await getDictList({ page: 1, size: 20 });
+    const { content, totalElements } = await getDictList({ page: pagination.current, size: pagination.pageSize });
     data.value = content;
-
-    console.log(totalElements);
+    pagination.total = totalElements;
   } finally {
     isLoading.value = false;
   }
@@ -29,7 +29,12 @@ async function fetchDictList() {
 </script>
 
 <template>
-  <div class="h-full p-3">
-    <t-table class="h-full" height="100%" row-key="id" size="small" :columns="columns" :data="data" :loading="isLoading" bordered hover />
+  <div class="flex h-full flex-col gap-3 p-3">
+    <div class="flex-1 overflow-auto">
+      <t-table class="h-full" height="100%" row-key="id" size="small" :columns="columns" :data="data" :loading="isLoading" bordered hover />
+    </div>
+    <div>
+      <t-pagination v-model:current="pagination.current" v-model:page-size="pagination.pageSize" :total="pagination.total" />
+    </div>
   </div>
 </template>
